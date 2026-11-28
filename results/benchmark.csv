@@ -1,0 +1,181 @@
+algorithm,label,scramble_length,trial,scramble,status,solved,length,optimal,time_ms,states_generated,stored_states,verified,excess
+bfs,Breadth-first search,2,0,R' D,solved,1,2,1,0.835,220,179,1,0
+ids,Iterative deepening DFS,2,0,R' D,solved,1,2,1,0.571,190,2,1,0
+astar,A* search,2,0,R' D,solved,1,2,1,0.238,36,34,1,0
+greedy,Greedy best-first,2,0,R' D,solved,1,2,0,0.103,22,23,1,0
+hill,Hill climbing (restarts),2,0,R' D,solved,1,2,0,0.158,33,1,1,0
+twophase,"Two-phase IDA* (Kociemba, reference)",2,0,R' D,solved,1,2,1,0.064,3,0,1,0
+bfs,Breadth-first search,2,1,L F,solved,1,2,1,0.648,177,151,1,0
+ids,Iterative deepening DFS,2,1,L F,solved,1,2,1,0.443,159,2,1,0
+astar,A* search,2,1,L F,solved,1,2,1,0.328,54,49,1,0
+greedy,Greedy best-first,2,1,L F,solved,1,2,0,0.248,33,31,1,0
+hill,Hill climbing (restarts),2,1,L F,solved,1,2,0,6.308,1077,1,1,0
+twophase,"Two-phase IDA* (Kociemba, reference)",2,1,L F,solved,1,2,1,0.592,208,0,1,0
+bfs,Breadth-first search,2,2,B2 U,solved,1,2,1,0.346,71,63,1,0
+ids,Iterative deepening DFS,2,2,B2 U,solved,1,2,1,0.25,65,2,1,0
+astar,A* search,2,2,B2 U,solved,1,2,1,3.543,558,426,1,0
+greedy,Greedy best-first,2,2,B2 U,solved,1,2,0,0.436,71,63,1,0
+hill,Hill climbing (restarts),2,2,B2 U,solved,1,5,0,32.797,6438,1,1,3
+twophase,"Two-phase IDA* (Kociemba, reference)",2,2,B2 U,solved,1,2,1,0.073,4,0,1,0
+bfs,Breadth-first search,2,3,U F',solved,1,2,1,0.578,129,112,1,0
+ids,Iterative deepening DFS,2,3,U F',solved,1,2,1,0.398,118,2,1,0
+astar,A* search,2,3,U F',solved,1,2,1,0.408,90,79,1,0
+greedy,Greedy best-first,2,3,U F',solved,1,2,0,0.098,21,22,1,0
+hill,Hill climbing (restarts),2,3,U F',solved,1,4,0,4.055,1062,1,1,2
+twophase,"Two-phase IDA* (Kociemba, reference)",2,3,U F',solved,1,2,1,0.053,4,0,1,0
+bfs,Breadth-first search,2,4,D2 R',solved,1,2,1,0.314,83,72,1,0
+ids,Iterative deepening DFS,2,4,D2 R',solved,1,2,1,0.291,75,2,1,0
+astar,A* search,2,4,D2 R',solved,1,2,1,0.939,144,121,1,0
+greedy,Greedy best-first,2,4,D2 R',solved,1,2,0,0.19,29,27,1,0
+hill,Hill climbing (restarts),2,4,D2 R',solved,1,2,0,3.063,699,1,1,0
+twophase,"Two-phase IDA* (Kociemba, reference)",2,4,D2 R',solved,1,2,1,0.08,4,0,1,0
+bfs,Breadth-first search,4,0,U2 B' R' L2,solved,1,4,1,95.723,18056,13404,1,0
+ids,Iterative deepening DFS,4,0,U2 B' R' L2,solved,1,4,1,49.285,14484,4,1,0
+astar,A* search,4,0,U2 B' R' L2,solved,1,4,1,0.82,126,105,1,0
+greedy,Greedy best-first,4,0,U2 B' R' L2,solved,1,4,0,0.397,56,50,1,0
+hill,Hill climbing (restarts),4,0,U2 B' R' L2,solved,1,4,0,22.487,4419,1,1,0
+twophase,"Two-phase IDA* (Kociemba, reference)",4,0,U2 B' R' L2,solved,1,4,1,0.084,7,0,1,0
+bfs,Breadth-first search,4,1,L2 U' F U',solved,1,4,1,22.874,6080,4503,1,0
+ids,Iterative deepening DFS,4,1,L2 U' F U',solved,1,4,1,14.196,4864,4,1,0
+astar,A* search,4,1,L2 U' F U',solved,1,4,1,7.015,1602,1229,1,0
+greedy,Greedy best-first,4,1,L2 U' F U',solved,1,4,0,1.134,248,198,1,0
+hill,Hill climbing (restarts),4,1,L2 U' F U',solved,1,4,0,62.154,15723,1,1,0
+twophase,"Two-phase IDA* (Kociemba, reference)",4,1,L2 U' F U',solved,1,4,1,0.453,174,0,1,0
+bfs,Breadth-first search,4,2,U F' B2 U,solved,1,4,1,44.747,12891,9565,1,0
+ids,Iterative deepening DFS,4,2,U F' B2 U,solved,1,4,1,30.525,10335,4,1,0
+astar,A* search,4,2,U F' B2 U,solved,1,4,1,6.186,1404,1083,1,0
+greedy,Greedy best-first,4,2,U F' B2 U,solved,1,4,0,0.883,219,177,1,0
+hill,Hill climbing (restarts),4,2,U F' B2 U,stuck,0,,0,66.516,17400,1,0,
+twophase,"Two-phase IDA* (Kociemba, reference)",4,2,U F' B2 U,solved,1,4,1,0.116,14,0,1,0
+bfs,Breadth-first search,4,3,D' R' B' U,solved,1,4,1,72.325,14824,11006,1,0
+ids,Iterative deepening DFS,4,3,D' R' B' U,solved,1,4,1,34.563,11892,4,1,0
+astar,A* search,4,3,D' R' B' U,solved,1,4,1,0.882,162,139,1,0
+greedy,Greedy best-first,4,3,D' R' B' U,solved,1,4,0,0.306,64,56,1,0
+hill,Hill climbing (restarts),4,3,D' R' B' U,solved,1,4,0,6.1,1515,1,1,0
+twophase,"Two-phase IDA* (Kociemba, reference)",4,3,D' R' B' U,solved,1,4,1,0.086,6,0,1,0
+bfs,Breadth-first search,4,4,B R F2 B2,solved,1,4,1,120.493,32904,24433,1,0
+ids,Iterative deepening DFS,4,4,B R F2 B2,solved,1,4,1,75.962,26407,4,1,0
+astar,A* search,4,4,B R F2 B2,solved,1,4,1,0.538,90,78,1,0
+greedy,Greedy best-first,4,4,B R F2 B2,solved,1,4,0,0.323,72,63,1,0
+hill,Hill climbing (restarts),4,4,B R F2 B2,solved,1,4,0,7.866,1953,1,1,0
+twophase,"Two-phase IDA* (Kociemba, reference)",4,4,B R F2 B2,solved,1,4,1,0.418,211,0,1,0
+bfs,Breadth-first search,6,0,B' R2 F2 U2 L2 U,timeout,0,,0,5113.573,1299456,959618,0,
+ids,Iterative deepening DFS,6,0,B' R2 F2 U2 L2 U,timeout,0,,0,5000.307,1723904,6,0,
+astar,A* search,6,0,B' R2 F2 U2 L2 U,solved,1,6,1,1.514,288,242,1,0
+greedy,Greedy best-first,6,0,B' R2 F2 U2 L2 U,timeout,0,,0,5229.435,970752,704141,0,
+hill,Hill climbing (restarts),6,0,B' R2 F2 U2 L2 U,solved,1,6,0,5.282,1317,1,1,0
+twophase,"Two-phase IDA* (Kociemba, reference)",6,0,B' R2 F2 U2 L2 U,solved,1,6,1,15.723,16439,0,1,0
+bfs,Breadth-first search,6,1,F' R2 U R B2 R,timeout,0,,0,5113.057,1297920,958505,0,
+ids,Iterative deepening DFS,6,1,F' R2 U R B2 R,timeout,0,,0,5000.934,1694208,6,0,
+astar,A* search,6,1,F' R2 U R B2 R,solved,1,6,1,0.877,126,109,1,0
+greedy,Greedy best-first,6,1,F' R2 U R B2 R,solved,1,6,0,0.551,115,98,1,0
+hill,Hill climbing (restarts),6,1,F' R2 U R B2 R,solved,1,6,0,4.49,1107,1,1,0
+twophase,"Two-phase IDA* (Kociemba, reference)",6,1,F' R2 U R B2 R,solved,1,6,1,0.114,8,0,1,0
+bfs,Breadth-first search,6,2,L B' L2 D' L D,timeout,0,,0,5115.969,1409536,1040700,0,
+ids,Iterative deepening DFS,6,2,L B' L2 D' L D,timeout,0,,0,5000.554,1737216,6,0,
+astar,A* search,6,2,L B' L2 D' L D,solved,1,6,1,0.878,126,109,1,0
+greedy,Greedy best-first,6,2,L B' L2 D' L D,solved,1,6,0,0.522,105,94,1,0
+hill,Hill climbing (restarts),6,2,L B' L2 D' L D,solved,1,6,0,0.416,93,1,1,0
+twophase,"Two-phase IDA* (Kociemba, reference)",6,2,L B' L2 D' L D,solved,1,6,1,0.62,212,0,1,0
+bfs,Breadth-first search,6,3,L U R' F2 B2 U',solved,1,6,1,3824.755,1074471,794002,1,0
+ids,Iterative deepening DFS,6,3,L U R' F2 B2 U',solved,1,6,1,2394.217,861558,6,1,0
+astar,A* search,6,3,L U R' F2 B2 U',solved,1,6,1,0.637,126,108,1,0
+greedy,Greedy best-first,6,3,L U R' F2 B2 U',solved,1,6,0,0.44,105,90,1,0
+hill,Hill climbing (restarts),6,3,L U R' F2 B2 U',solved,1,6,0,0.409,93,1,1,0
+twophase,"Two-phase IDA* (Kociemba, reference)",6,3,L U R' F2 B2 U',solved,1,6,1,0.392,212,0,1,0
+bfs,Breadth-first search,6,4,F B2 D R D2 R,timeout,0,,0,5117.926,1440256,1063230,0,
+ids,Iterative deepening DFS,6,4,F B2 D R D2 R,timeout,0,,0,5000.771,1698304,6,0,
+astar,A* search,6,4,F B2 D R D2 R,solved,1,6,1,2.372,432,342,1,0
+greedy,Greedy best-first,6,4,F B2 D R D2 R,solved,1,6,0,0.629,125,108,1,0
+hill,Hill climbing (restarts),6,4,F B2 D R D2 R,solved,1,6,0,3.585,879,1,1,0
+twophase,"Two-phase IDA* (Kociemba, reference)",6,4,F B2 D R D2 R,solved,1,6,1,0.411,63,0,1,0
+bfs,Breadth-first search,8,0,R' D2 R U2 D2 B2 R' U2,timeout,0,,0,5113.666,1359360,1003728,0,
+ids,Iterative deepening DFS,8,0,R' D2 R U2 D2 B2 R' U2,timeout,0,,0,5001.305,1735168,6,0,
+astar,A* search,8,0,R' D2 R U2 D2 B2 R' U2,solved,1,8,1,87.737,18468,14316,1,0
+greedy,Greedy best-first,8,0,R' D2 R U2 D2 B2 R' U2,timeout,0,,0,5236.329,982016,712313,0,
+hill,Hill climbing (restarts),8,0,R' D2 R U2 D2 B2 R' U2,stuck,0,,0,53.529,13440,1,0,
+twophase,"Two-phase IDA* (Kociemba, reference)",8,0,R' D2 R U2 D2 B2 R' U2,solved,1,8,1,25.167,20512,0,1,0
+bfs,Breadth-first search,8,1,L2 B2 U2 F' U2 F U' R,timeout,0,,0,5114.523,1408512,1039946,0,
+ids,Iterative deepening DFS,8,1,L2 B2 U2 F' U2 F U' R,timeout,0,,0,5000.946,1718784,6,0,
+astar,A* search,8,1,L2 B2 U2 F' U2 F U' R,solved,1,8,1,60.982,13050,9920,1,0
+greedy,Greedy best-first,8,1,L2 B2 U2 F' U2 F U' R,solved,1,8,0,2.984,698,541,1,0
+hill,Hill climbing (restarts),8,1,L2 B2 U2 F' U2 F U' R,stuck,0,,0,88.559,19650,1,0,
+twophase,"Two-phase IDA* (Kociemba, reference)",8,1,L2 B2 U2 F' U2 F U' R,solved,1,8,1,2.128,400,0,1,0
+bfs,Breadth-first search,8,2,B' L B U' F U F' R2,timeout,0,,0,5108.29,1293824,955502,0,
+ids,Iterative deepening DFS,8,2,B' L B U' F U F' R2,timeout,0,,0,5000.585,1772544,6,0,
+astar,A* search,8,2,B' L B U' F U F' R2,solved,1,8,1,8.089,1566,1248,1,0
+greedy,Greedy best-first,8,2,B' L B U' F U F' R2,timeout,0,,0,5227.584,946688,686502,0,
+hill,Hill climbing (restarts),8,2,B' L B U' F U F' R2,solved,1,8,0,44.239,10779,1,1,0
+twophase,"Two-phase IDA* (Kociemba, reference)",8,2,B' L B U' F U F' R2,solved,1,8,1,0.501,145,0,1,0
+bfs,Breadth-first search,8,3,R2 D' B R2 B2 D F2 U,timeout,0,,0,5113.002,1397760,1032059,0,
+ids,Iterative deepening DFS,8,3,R2 D' B R2 B2 D F2 U,timeout,0,,0,5001.816,1722368,6,0,
+astar,A* search,8,3,R2 D' B R2 B2 D F2 U,solved,1,8,1,137.528,26730,20398,1,0
+greedy,Greedy best-first,8,3,R2 D' B R2 B2 D F2 U,timeout,0,,0,5300.675,947712,687274,0,
+hill,Hill climbing (restarts),8,3,R2 D' B R2 B2 D F2 U,stuck,0,,0,81.514,19650,1,0,
+twophase,"Two-phase IDA* (Kociemba, reference)",8,3,R2 D' B R2 B2 D F2 U,solved,1,8,1,2.774,1100,0,1,0
+bfs,Breadth-first search,8,4,U' F2 D2 L U2 L2 D L2,timeout,0,,0,5112.133,1394176,1029440,0,
+ids,Iterative deepening DFS,8,4,U' F2 D2 L U2 L2 D L2,timeout,0,,0,5001.294,1753600,6,0,
+astar,A* search,8,4,U' F2 D2 L U2 L2 D L2,timeout,0,,0,5338.283,894976,651148,0,
+greedy,Greedy best-first,8,4,U' F2 D2 L U2 L2 D L2,solved,1,8,0,3728.041,651961,473496,1,
+hill,Hill climbing (restarts),8,4,U' F2 D2 L U2 L2 D L2,stuck,0,,0,69.712,17400,1,0,
+twophase,"Two-phase IDA* (Kociemba, reference)",8,4,U' F2 D2 L U2 L2 D L2,solved,1,8,1,40.841,28782,0,1,
+bfs,Breadth-first search,10,0,U2 D B2 U2 F' D2 R U' F2 D2,timeout,0,,0,5112.828,1249280,922665,0,
+ids,Iterative deepening DFS,10,0,U2 D B2 U2 F' D2 R U' F2 D2,timeout,0,,0,5001.27,1677824,6,0,
+astar,A* search,10,0,U2 D B2 U2 F' D2 R U' F2 D2,solved,1,10,1,1104.09,191628,143323,1,0
+greedy,Greedy best-first,10,0,U2 D B2 U2 F' D2 R U' F2 D2,timeout,0,,0,5311.826,903680,654858,0,
+hill,Hill climbing (restarts),10,0,U2 D B2 U2 F' D2 R U' F2 D2,stuck,0,,0,87.74,20400,1,0,
+twophase,"Two-phase IDA* (Kociemba, reference)",10,0,U2 D B2 U2 F' D2 R U' F2 D2,solved,1,10,1,12.43,5804,0,1,0
+bfs,Breadth-first search,10,1,L D B L2 D R B2 L2 U2 B',timeout,0,,0,5113.075,1288192,951360,0,
+ids,Iterative deepening DFS,10,1,L D B L2 D R B2 L2 U2 B',timeout,0,,0,5000.91,1693184,6,0,
+astar,A* search,10,1,L D B L2 D R B2 L2 U2 B',solved,1,10,1,106.079,19530,15308,1,0
+greedy,Greedy best-first,10,1,L D B L2 D R B2 L2 U2 B',timeout,0,,0,5286.848,979456,710492,0,
+hill,Hill climbing (restarts),10,1,L D B L2 D R B2 L2 U2 B',stuck,0,,0,49.794,11505,1,0,
+twophase,"Two-phase IDA* (Kociemba, reference)",10,1,L D B L2 D R B2 L2 U2 B',solved,1,10,1,73.86,49721,0,1,0
+bfs,Breadth-first search,10,2,B2 U L2 U L F' R D' F R2,timeout,0,,0,5114.456,1365504,1008269,0,
+ids,Iterative deepening DFS,10,2,B2 U L2 U L F' R D' F R2,timeout,0,,0,5001.351,1755648,6,0,
+astar,A* search,10,2,B2 U L2 U L F' R D' F R2,solved,1,10,1,502.414,98604,74004,1,0
+greedy,Greedy best-first,10,2,B2 U L2 U L F' R D' F R2,solved,1,10,0,77.118,11969,9163,1,0
+hill,Hill climbing (restarts),10,2,B2 U L2 U L F' R D' F R2,stuck,0,,0,81.712,20400,1,0,
+twophase,"Two-phase IDA* (Kociemba, reference)",10,2,B2 U L2 U L F' R D' F R2,solved,1,10,1,3.406,1322,0,1,0
+bfs,Breadth-first search,10,3,F2 L F2 L2 U R2 U' D2 F' D,timeout,0,,0,5112.804,1363456,1006774,0,
+ids,Iterative deepening DFS,10,3,F2 L F2 L2 U R2 U' D2 F' D,timeout,0,,0,5001.258,1699840,6,0,
+astar,A* search,10,3,F2 L F2 L2 U R2 U' D2 F' D,solved,1,10,1,317.703,53118,40883,1,0
+greedy,Greedy best-first,10,3,F2 L F2 L2 U R2 U' D2 F' D,timeout,0,,0,5233.156,986624,715605,0,
+hill,Hill climbing (restarts),10,3,F2 L F2 L2 U R2 U' D2 F' D,stuck,0,,0,48.842,11940,1,0,
+twophase,"Two-phase IDA* (Kociemba, reference)",10,3,F2 L F2 L2 U R2 U' D2 F' D,solved,1,10,1,21.456,17318,0,1,0
+bfs,Breadth-first search,10,4,L2 D R' B' L' D F D B' R2,timeout,0,,0,5111.16,1426944,1053447,0,
+ids,Iterative deepening DFS,10,4,L2 D R' B' L' D F D B' R2,timeout,0,,0,5000.246,1755648,6,0,
+astar,A* search,10,4,L2 D R' B' L' D F D B' R2,solved,1,10,1,103.715,20520,16070,1,0
+greedy,Greedy best-first,10,4,L2 D R' B' L' D F D B' R2,timeout,0,,0,5380.593,991232,718873,0,
+hill,Hill climbing (restarts),10,4,L2 D R' B' L' D F D B' R2,stuck,0,,0,11.264,2400,1,0,
+twophase,"Two-phase IDA* (Kociemba, reference)",10,4,L2 D R' B' L' D F D B' R2,solved,1,10,1,15.97,10143,0,1,0
+bfs,Breadth-first search,12,0,L2 B' L D' R D2 R' D B' D R2 U,timeout,0,,0,5111.538,1366528,1009026,0,
+ids,Iterative deepening DFS,12,0,L2 B' L D' R D2 R' D B' D R2 U,timeout,0,,0,5000.964,1711104,6,0,
+astar,A* search,12,0,L2 B' L D' R D2 R' D B' D R2 U,timeout,0,,0,5297.553,781824,606511,0,
+greedy,Greedy best-first,12,0,L2 B' L D' R D2 R' D B' D R2 U,timeout,0,,0,5241.202,990208,718093,0,
+hill,Hill climbing (restarts),12,0,L2 B' L D' R D2 R' D B' D R2 U,stuck,0,,0,44.711,10695,1,0,
+twophase,"Two-phase IDA* (Kociemba, reference)",12,0,L2 B' L D' R D2 R' D B' D R2 U,solved,1,12,1,147.861,96593,0,1,
+bfs,Breadth-first search,12,1,F U2 R' U2 R U B' L2 B L2 D F',timeout,0,,0,5120.917,1391616,1027543,0,
+ids,Iterative deepening DFS,12,1,F U2 R' U2 R U B' L2 B L2 D F',timeout,0,,0,5000.61,1662976,6,0,
+astar,A* search,12,1,F U2 R' U2 R U B' L2 B L2 D F',timeout,0,,0,5284.381,769024,598981,0,
+greedy,Greedy best-first,12,1,F U2 R' U2 R U B' L2 B L2 D F',timeout,0,,0,5268.058,983552,713423,0,
+hill,Hill climbing (restarts),12,1,F U2 R' U2 R U B' L2 B L2 D F',stuck,0,,0,52.705,12405,1,0,
+twophase,"Two-phase IDA* (Kociemba, reference)",12,1,F U2 R' U2 R U B' L2 B L2 D F',solved,1,12,1,846.193,445925,0,1,
+bfs,Breadth-first search,12,2,D' F2 R D' L' D F2 B2 U' B' D R2,timeout,0,,0,5112.079,1392640,1028306,0,
+ids,Iterative deepening DFS,12,2,D' F2 R D' L' D F2 B2 U' B' D R2,timeout,0,,0,5001.277,1675776,6,0,
+astar,A* search,12,2,D' F2 R D' L' D F2 B2 U' B' D R2,timeout,0,,0,5246.958,880128,678812,0,
+greedy,Greedy best-first,12,2,D' F2 R D' L' D F2 B2 U' B' D R2,timeout,0,,0,5240.897,1010176,732634,0,
+hill,Hill climbing (restarts),12,2,D' F2 R D' L' D F2 B2 U' B' D R2,stuck,0,,0,39.846,9105,1,0,
+twophase,"Two-phase IDA* (Kociemba, reference)",12,2,D' F2 R D' L' D F2 B2 U' B' D R2,solved,1,12,1,123.072,74398,0,1,
+bfs,Breadth-first search,12,3,B L2 U L U2 B' L2 D R2 B U R,timeout,0,,0,5111.672,1408512,1039946,0,
+ids,Iterative deepening DFS,12,3,B L2 U L U2 B' L2 D R2 B U R,timeout,0,,0,5001.266,1719296,6,0,
+astar,A* search,12,3,B L2 U L U2 B' L2 D R2 B U R,timeout,0,,0,5326.697,764928,596098,0,
+greedy,Greedy best-first,12,3,B L2 U L U2 B' L2 D R2 B U R,timeout,0,,0,5259.525,922624,668758,0,
+hill,Hill climbing (restarts),12,3,B L2 U L U2 B' L2 D R2 B U R,stuck,0,,0,28.948,6570,1,0,
+twophase,"Two-phase IDA* (Kociemba, reference)",12,3,B L2 U L U2 B' L2 D R2 B U R,solved,1,12,1,822.811,374050,0,1,
+bfs,Breadth-first search,12,4,U B2 D2 L2 U' F' D2 B' L2 F D2 R',timeout,0,,0,5112.975,1294848,956250,0,
+ids,Iterative deepening DFS,12,4,U B2 D2 L2 U' F' D2 B' L2 F D2 R',timeout,0,,0,5000.983,1655296,6,0,
+astar,A* search,12,4,U B2 D2 L2 U' F' D2 B' L2 F D2 R',timeout,0,,0,5271.97,811520,614237,0,
+greedy,Greedy best-first,12,4,U B2 D2 L2 U' F' D2 B' L2 F D2 R',timeout,0,,0,5236.3,992256,719584,0,
+hill,Hill climbing (restarts),12,4,U B2 D2 L2 U' F' D2 B' L2 F D2 R',stuck,0,,0,83.623,21150,1,0,
+twophase,"Two-phase IDA* (Kociemba, reference)",12,4,U B2 D2 L2 U' F' D2 B' L2 F D2 R',solved,1,12,1,941.785,404021,0,1,
