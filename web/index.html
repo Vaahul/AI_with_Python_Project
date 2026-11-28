@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rubik's Cube Solver</title>
+<style>
+  body { font-family: Arial, sans-serif; max-width: 900px; margin: 20px auto; padding: 0 12px; background: #f4f4f4; color: #222; }
+  h1 { font-size: 24px; }
+  .box { background: white; border: 1px solid #ccc; border-radius: 6px; padding: 12px; margin-bottom: 14px; }
+  input[type=text] { width: 100%; box-sizing: border-box; padding: 6px; font-size: 16px; }
+  select, input[type=number], button { padding: 6px 10px; font-size: 14px; margin: 4px 4px 4px 0; }
+  #net { display: grid; grid-template-columns: repeat(12, 26px); grid-template-rows: repeat(9, 26px); gap: 2px; justify-content: center; }
+  .sticker { width: 26px; height: 26px; border: 1px solid #333; box-sizing: border-box; }
+  .c0 { background: #ffffff; }
+  .c1 { background: #d62020; }
+  .c2 { background: #1fa040; }
+  .c3 { background: #f5d800; }
+  .c4 { background: #ff8c00; }
+  .c5 { background: #1f50d6; }
+  .blank { width: 26px; height: 26px; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  th, td { border: 1px solid #ccc; padding: 4px 6px; text-align: left; }
+  th { background: #eee; }
+  #msg { color: #b00020; min-height: 20px; }
+  #moves { font-family: monospace; word-wrap: break-word; }
+  .cur { background: #ffe58a; font-weight: bold; }
+</style>
+</head>
+<body>
+<h1>Rubik's Cube Solver</h1>
+
+<div class="box">
+  <label>Scramble (moves like R U R' U' F2, or a 54 letter facelet string):</label>
+  <input type="text" id="scramble" value="R U R' U' F2 D">
+  <div>
+    <button id="randomBtn">Random</button>
+    <button id="showBtn">Show cube</button>
+    <select id="algo"></select>
+    Timeout (s): <input type="number" id="timeout" value="5" min="0.5" step="0.5" style="width:70px">
+    <button id="solveBtn">Solve</button>
+    <button id="compareBtn">Compare all</button>
+  </div>
+  <div id="msg"></div>
+</div>
+
+<div class="box">
+  <div id="net"></div>
+  <div style="text-align:center; margin-top:10px;">
+    <button id="firstBtn">|&lt;</button>
+    <button id="prevBtn">&lt;</button>
+    <button id="playBtn">Play</button>
+    <button id="nextBtn">&gt;</button>
+    <button id="lastBtn">&gt;|</button>
+    <span id="step">step 0 / 0</span>
+  </div>
+  <p id="info"></p>
+  <div id="moves"></div>
+</div>
+
+<div class="box" id="compareBox" style="display:none">
+  <table id="compareTable"></table>
+</div>
+
+<script>
+var frames = [];
+var solution = [];
+var pos = 0;
+var timer = null;
+
+var netEl = document.getElementById("net");
+var msgEl = document.getElementById("msg");
+
+// where each face goes in the 12 x 9 grid (col, row of its top left sticker)
+// faces are in order U R F D L B
+var faceSpots = [[3, 0], [6, 3], [3, 3], [3, 6], [0, 3], [9, 3]];
+
+function showMsg(text) {
+  msgEl.textContent = text || "";
+}
+
+function drawCube(facelets) {
+  var cells = [];
+  for (var i = 0; i < 108; i++) {
+    cells.push(null);
+  }
+  for (var face = 0; face < 6; face++) {
+    for (var i = 0; i < 9; i++) {
+      var col = faceSpots[face][0] + (i % 3);
+      var row = faceSpots[face][1] + Math.floor(i / 3);
+      cells[row * 12 + col] = facelets[face * 9 + i];
+    }
+  }
+  netEl.innerHTML = "";
+  for (var i = 0; i < 108; i++) {
+    var d = document.createElement("div");
+    if (cells[i] === null) {
+      d.className = "blank";
+    } else {
+      d.className = "sticker c" + cells[i];
+    }
+    netEl.appendChild(d);
+  }
+}
+
+function getJSON(url) {
+  return fetch(url).then(function (r) {
+    return r.json().then(function (data) {
+      if (!r.ok || data.error) {
+        throw new Error(data.error || "server error");
+      }
+      return data;
+    });
+  });
+}
+
+function updateStep() {
+  document.getElementById("step").textContent = "step " + pos + " / " + (frames.length - 1);
+  drawCube(frames[pos]);
+  var html = "";
+  for (var i = 0; i < solution.length; i++) {
+    if (i == pos - 1) {
+      html += "<span class='cur'>" + solution[i] + "</span> ";
+    } else {
+      html += solution[i] + " ";
+    }
+  }
+  document.getElementById("moves").innerHTML = html;
+}
+
+function stopPlay() {
+  if (timer) {
+    clearInterval(timer);
+    timer = null;
+  }
+  document.getElementById("playBtn").textContent = "Play";
+}
+
+function goTo(n) {
+  if (frames.length == 0) return;
+  pos = Math.max(0, Math.min(n, frames.length - 1));
+  updateStep();
+}
+
+function enc(s) {
+  return encodeURIComponent(s);
+}
+
+function showCube() {
+  stopPlay();
+  showMsg("");
+  getJSON("/api/cube?scramble=" + enc(document.getElementById("scramble").value))
+    .then(function (data) {
+      frames = [data.facelets];
+      solution = [];
+      pos = 0;
+      document.getElementById("info").textContent = "";
+      updateStep();
+    })
+    .catch(function (e) { showMsg(e.message); });
+}
+
+function solve() {
+  stopPlay();
+  showMsg("");
+  document.getElementById("info").textContent = "Solving...";
+  var url = "/api/solve?scramble=" + enc(document.getElementById("scramble").value) +
+            "&algo=" + document.getElementById("algo").value +
+            "&timeout=" + document.getElementById("timeout").value;
+  getJSON(url)
+    .then(function (data) {
+      var r = data.result;
+      frames = data.frames;
+      solution = r.moves;
+      pos = 0;
+      if (r.solved) {
+        document.getElementById("info").textContent = r.algorithm + ": " + r.length + " moves, " +
+          r.time_ms + " ms, " + r.states_generated + " states" + (r.optimal ? " (optimal)" : "");
+      } else {
+        document.getElementById("info").textContent = r.algorithm + " did not solve it (" + r.status + ")";
+      }
+      updateStep();
+    })
+    .catch(function (e) {
+      document.getElementById("info").textContent = "";
+      showMsg(e.message);
+    });
+}
+
+function compare() {
+  showMsg("");
+  var box = document.getElementById("compareBox");
+  box.style.display = "block";
+  var table = document.getElementById("compareTable");
+  table.innerHTML = "<tr><td>Running all algorithms, this can take a while...</td></tr>";
+  var url = "/api/compare?scramble=" + enc(document.getElementById("scramble").value) +
+            "&timeout=" + document.getElementById("timeout").value;
+  getJSON(url)
+    .then(function (data) {
+      var html = "<tr><th>Algorithm</th><th>Status</th><th>Moves</th><th>Time (ms)</th><th>States</th><th>Stored</th><th>Optimal</th><th>Verified</th></tr>";
+      data.results.forEach(function (r) {
+        html += "<tr><td>" + r.algorithm + "</td><td>" + r.status + "</td><td>" +
+          (r.length === null ? "-" : r.length) + "</td><td>" + r.time_ms + "</td><td>" +
+          r.states_generated + "</td><td>" + r.stored_states + "</td><td>" +
+          (r.optimal ? "yes" : "no") + "</td><td>" + (r.verified ? "yes" : "no") + "</td></tr>";
+      });
+      table.innerHTML = html;
+    })
+    .catch(function (e) {
+      box.style.display = "none";
+      showMsg(e.message);
+    });
+}
+
+document.getElementById("randomBtn").onclick = function () {
+  getJSON("/api/random?length=25")
+    .then(function (data) {
+      document.getElementById("scramble").value = data.scramble;
+      showCube();
+    })
+    .catch(function (e) { showMsg(e.message); });
+};
+document.getElementById("showBtn").onclick = showCube;
+document.getElementById("solveBtn").onclick = solve;
+document.getElementById("compareBtn").onclick = compare;
+document.getElementById("firstBtn").onclick = function () { stopPlay(); goTo(0); };
+document.getElementById("prevBtn").onclick = function () { stopPlay(); goTo(pos - 1); };
+document.getElementById("nextBtn").onclick = function () { stopPlay(); goTo(pos + 1); };
+document.getElementById("lastBtn").onclick = function () { stopPlay(); goTo(frames.length - 1); };
+document.getElementById("playBtn").onclick = function () {
+  if (timer) {
+    stopPlay();
+    return;
+  }
+  if (pos >= frames.length - 1) pos = 0;
+  document.getElementById("playBtn").textContent = "Pause";
+  timer = setInterval(function () {
+    if (pos >= frames.length - 1) {
+      stopPlay();
+    } else {
+      goTo(pos + 1);
+    }
+  }, 500);
+};
+
+getJSON("/api/algorithms")
+  .then(function (data) {
+    var sel = document.getElementById("algo");
+    data.algorithms.forEach(function (a) {
+      var o = document.createElement("option");
+      o.value = a.key;
+      o.textContent = a.label;
+      sel.appendChild(o);
+    });
+    sel.value = "astar";
+  })
+  .catch(function (e) { showMsg(e.message); });
+
+showCube();
+</script>
+</body>
+</html>
